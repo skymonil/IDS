@@ -1,79 +1,106 @@
-Machine Learning Intrusion Detection System (IDS)
+# Machine Learning–Based Intrusion Detection System (ML-IDS)
 
-A Python-based Intrusion Detection System that uses a Logistic Regression model to classify network traffic as "Normal" or an "Attack" based on connection duration, failed login attempts, and packet rates.
+## 📌 Overview
+This project demonstrates a **simplified Machine Learning–based Intrusion Detection System (IDS)** created for academic purposes under the subject **Information Security**.
 
-Features
+The goal of this project is to show **how Machine Learning can be used to classify network traffic as normal or malicious** using basic features and a lightweight ML algorithm.
 
-Machine Learning Classification: Uses scikit-learn's Logistic Regression.
+This is a **conceptual and educational demonstration**, not a production-ready IDS.
 
-Data Evaluation: Automatically splits data into training and testing sets to calculate Accuracy, Precision, Recall, and F1-Score.
+---
 
-Interactive Interface: Allows users to input real-time network traffic details for instant classification.
+## 🎯 Objectives
+- To understand the role of Machine Learning in Intrusion Detection
+- To demonstrate how network traffic can be classified using ML
+- To evaluate IDS performance using standard metrics
+- To simulate intrusion detection using user-provided traffic inputs
 
-Robust Error Handling: Handles missing datasets and invalid user inputs gracefully.
+---
 
-Prerequisites
+## 🧠 Approach
+The system follows a simple ML-IDS workflow:
 
-Python 3.12+
-
-pandas
-
-scikit-learn
-
-Setup Instructions
-
-Create a Virtual Environment:
-
-python -m venv venv
+Dataset → Feature Selection → Model Training → Evaluation → Prediction
 
 
-Activate the Environment:
+- Historical traffic data is used to train the ML model
+- The model learns patterns of normal and attack traffic
+- New traffic inputs are classified as **NORMAL** or **ATTACK**
 
-Windows: .\venv\Scripts\activate
+---
 
-macOS/Linux: source venv/bin/activate
+## 📊 Dataset Description
+The dataset used is a **small, synthetic CSV file** created for demonstration.
 
-Install Dependencies:
+### Features Used:
+| Feature | Description |
+|------|------------|
+| duration | Connection duration in seconds |
+| failed_logins | Number of failed login attempts |
+| packet_rate | Packets sent per second |
+| label | Traffic type (normal / attack) |
 
-pip install pandas scikit-learn
+📌 These features represent common indicators used in intrusion detection systems.
 
+---
 
-Dataset:
-Ensure simple_ml_ids_dataset.csv is located in the root directory. The dataset should contain the columns: duration, failed_logins, packet_rate, and label.
+## 🤖 Machine Learning Algorithm
+**Logistic Regression** is used for this project.
 
-Usage
+### Why Logistic Regression?
+- Suitable for binary classification (normal vs attack)
+- Simple and interpretable
+- Works well with small datasets
+- Low computational cost
+- Commonly used as a baseline in IDS research
 
-Run the main script to evaluate the model and start the detection interface:
+---
 
+## 📈 Performance Evaluation
+The model is evaluated using standard classification metrics:
+
+- **Accuracy** – Overall correctness
+- **Precision** – Reliability of intrusion alerts
+- **Recall** – Ability to detect actual attacks
+- **F1-Score** – Balance between precision and recall
+
+These metrics are widely used in **Intrusion Detection Systems** to assess detection effectiveness.
+
+---
+
+## 🖥️ How the System Works
+1. Load and preprocess the dataset
+2. Split data into training and testing sets
+3. Train the Logistic Regression model
+4. Evaluate model performance
+5. Accept new traffic parameters as user input
+6. Predict whether the traffic is normal or an intrusion
+
+---
+
+## 🚀 How to Run the Project
+
+### Prerequisites
+- Python 3.x
+- Required libraries:
+  ```bash
+  pip install pandas scikit-learn
+
+Steps
+Place simple_ml_ids_dataset.csv in the same directory as the Python script
+
+Run the script:
 python model.py
+Enter network traffic details when prompted
 
+View the intrusion detection result
 
-Input Parameters
+⚠️ Important Note
 
-Connection duration: Total time of the connection in seconds.
+This project is a conceptual demonstration created for academic presentation purposes.
 
-Failed login attempts: Integer count of failed logins.
+It does not analyze real-time network packets
 
-Packet rate: Number of packets transmitted per second.
+It does not replace real-world IDS solutions
 
-Model Evaluation
-
-The script outputs the following metrics upon execution:
-
-Accuracy: Overall correctness of the model.
-
-Precision: Accuracy of the "Attack" predictions.
-
-Recall: Ability of the model to find all "Attack" instances.
-
-F1-Score: The harmonic mean of Precision and Recall.
-
-File Structure
-
-ids_script.py: The main application logic.
-
-simple_ml_ids_dataset.csv: Training and testing data.
-
-.gitignore: Rules for ignoring unnecessary files (like venv/ and __pycache__/).
-
-README.md: Project documentation.
+Real IDS systems use large datasets, streaming traffic, and advanced models

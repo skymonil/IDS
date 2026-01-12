@@ -1,0 +1,35 @@
+Virtual Environment
+
+Ignores the local environment folder created during setup
+
+venv/
+ENV/
+env/
+
+Python cache and compiled files
+
+pycache/
+*.py[cod]
+*$py.class
+
+Scikit-learn / Joblib persistence (if you save models later)
+
+*.joblib
+*.pkl
+*.npy
+
+IDE / Editor folders
+
+.vscode/
+.idea/
+.DS_Store
+
+Data files
+
+If your dataset is large or sensitive, uncomment the line below:
+
+simple_ml_ids_dataset.csv
+
+Environment variables
+
+.env
